@@ -3,6 +3,7 @@
 <p align="center">Build and troubleshoot Minecraft server packs with Codex.</p>
 
 <p align="center">
+  <a href="https://github.com/midday34/mythic-skills/actions/workflows/validate.yml"><img alt="Validation status" src="https://github.com/midday34/mythic-skills/actions/workflows/validate.yml/badge.svg?branch=main"></a>
   <a href="#skills"><img alt="9 Codex skills" src="https://img.shields.io/badge/Codex-9%20skills-7950b8?style=flat-square"></a>
   <a href="INSTALL.md"><img alt="Installer requires Python 3.10 or later" src="https://img.shields.io/badge/installer-Python%203.10%2B-425466?style=flat-square"></a>
   <a href="#licensing"><img alt="Content under CC BY-SA 4.0" src="https://img.shields.io/badge/content-CC%20BY--SA%204.0-27765b?style=flat-square"></a>
@@ -13,6 +14,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#skills">Skills</a> ·
   <a href="INSTALL.md">Installation guide</a> ·
+  <a href="https://github.com/midday34/mythic-skills/blob/main/CONTRIBUTING.md">Contributing</a> ·
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
