@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 midday34
+# SPDX-License-Identifier: GPL-3.0-only
 """Read-only checks on a staged plugins tree or a named Mythic pack."""
 import argparse
 import json
