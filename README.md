@@ -53,7 +53,7 @@ and list what I should verify in game. Leave the files unchanged.
 | [`$mythic-effects`](skills/mythic-effects/SKILL.md) | Time sounds and particles, select viewers and estimate proximity scan costs. |
 | [`$mythic-tooltips`](skills/mythic-tooltips/SKILL.md) | Debug conditional HUD presets, dynamic text, frame alignment and title conflicts. |
 | [`$mythic-integrations`](skills/mythic-integrations/SKILL.md) | Check WorldGuard and Towny access, Skript bridges, permissions and command providers. |
-| [`$mythic-validation`](skills/mythic-validation/SKILL.md) | Audit a staged pack and plan server acceptance tests. |
+| [`$mythic-validation`](skills/mythic-validation/SKILL.md) | Audit pack references and cycle timing, review release files and plan server tests. |
 
 ## Audit a pack offline
 
@@ -70,7 +70,8 @@ Include shared packs and blueprints in the scanned folder to resolve cross-pack 
 | --- | --- |
 | `--require PATH` | A required file exists relative to the scanned folder. |
 | `--forbid TEXT` | A literal marker such as a temporary debug label is absent from YAML and Skript files. |
-| `--cycle SKILL` | A single unit-speed state in a straight-line skill has the expected total delay at 20 ticks per second. |
+| `--cycle SKILL` | Compare the total of `delay N` and `delay{ticks=N}` steps after one immediate, unit-speed state with its clip length at 20 ticks per second. Dynamic delays require separate verification. |
+| `--review` | Report possible debug markers, backup paths and forwarding skills. These notes remain advisory under `--strict`. |
 | `--strict` | Warnings also produce a nonzero exit code. |
 
 **What still needs a server?** The audit can flag duplicate keys, unresolved literal references and missing clips. Verify dynamic placeholders, permissions, event delivery and persistence on the target plugin versions. The package includes no server or plugin binaries.

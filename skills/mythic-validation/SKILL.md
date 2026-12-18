@@ -1,6 +1,6 @@
 ---
 name: mythic-validation
-description: Audit Mythic YAML packs and ModelEngine bindings, diagnose failing triggers, verify staged files and plan server acceptance tests.
+description: Audit Mythic YAML packs and ModelEngine bindings, diagnose failing triggers, review staged releases for debug remnants and forwarding skills, and plan server acceptance tests.
 ---
 
 # Static audit
@@ -11,10 +11,17 @@ Run [audit.py](scripts/audit.py) with Python 3.10+ and PyYAML 6 from this skill 
 python -B scripts/audit.py STAGE --require Skript/scripts/access.sk --forbid "[PROBE]" --cycle ExampleCycle
 ```
 
-- Checks YAML syntax and duplicate keys, IDs by category, direct Skills lists, braces and double quotes. Reads .sk files only for literal forbidden markers. Required file paths are relative to the stage.
+- Checks YAML syntax and duplicate keys, IDs by category, direct Skills lists, braces and double quotes. Scans `.sk` text for `--forbid` literals and optional `--review` markers without parsing Skript. Required file paths are relative to the stage.
 - Recognizes a subset of literal skill, sudoskill, callback, summon, giveitem and dropitem references. Review warnings for external IDs and vanilla materials. Variable hints compare simple names across scanned mechanics without proving scope, ordering or persistence.
-- Matches model and state mid values against .bbmodel stems and s against clip names. For an explicitly named straight-line cycle compare the sum of literal delays after one unit-speed state to its clip length at 20 Hz. Check the actual pulse, branch conditions, queued states and nested delays separately.
+- Checks model IDs against .bbmodel stems and state names against clips. For state lookup a source model ID takes precedence over the receiving model. Validate the actual receiving entity and attachments separately.
+- Use `--cycle` only for a straight-line sequence with one immediate state at unit speed. It sums standalone `delay 12` and `delay{ticks=12}` steps after that state at 20 Hz. A mechanic's own `delay=12` schedules that mechanic independently. A scheduled state, non-unit speed or unmeasurable delay (dynamic, conditional or malformed) fails the requested timing check. For such sequences omit that cycle from the literal audit and verify real cue times, branches, nested skills and recovery in playback.
 - Exit 1 indicates errors or warnings with `--strict`. Exit 0 means the selected checks completed without blocking findings. Dynamic expressions, inheritance, condition-only references, custom syntax, tag delivery and plugin loading require separate review. Restrict scans to intended files. Keep reports containing private configuration local.
+
+# Release review
+
+Run `python -B scripts/audit.py STAGE --review` on a handoff. Combine with existing flags as needed. Review notes are advisory even under `--strict`. Use `--forbid` for known blocking markers. The review lists common debug and placeholder text with line numbers, backup or diagnostic paths, and bare single-call forwarding skills. Confirm each finding against the active pack. Public aliases, cross-pack entry points and test fixtures can be intentional.
+
+Trace callers before combining skills. Check ID prefixes, file placement, indentation, useful tuning comments, inherited targets and stage-specific settings. Review long call chains, unused definitions and stale copies with the complete dependency set, including dynamic IDs and callbacks. Keep diagnostics out of delivery. Preserve live command slots and version-sensitive parameters. Report findings without changing the stage during an audit.
 
 # Server evidence
 

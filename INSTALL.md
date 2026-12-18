@@ -29,7 +29,7 @@ The CLI does not follow Markdown links to install sibling skills. These skills h
 
 - `mythic-effects`, `mythic-integrations`, `mythic-modelengine`, `mythic-tooltips`, `mythic-validation`.
 
-For complete local references, include `mythic-validation` with `mythicmobs`, and `mythic-integrations` with `mythic-interactables`. The latter pair is also needed by `mythiccrucible`. The `mythic` entry point links to all eight specialists.
+The `mythicmobs` skill links to `mythic` and `mythic-validation`. The `mythic` entry point links to all eight specialists. Install all nine skills for complete references. If you only need the offline auditor, install `mythic-validation` alone.
 
 ```sh
 npx skills@1.11.0 add midday34/mythic-skills --project --agent codex --skill mythic-validation --yes

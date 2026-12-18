@@ -11,5 +11,5 @@ Start with [Mythic](mythic/SKILL.md). Resolve links from the installed skill dir
 | Particles, sound and proximity | [Effects](mythic-effects/SKILL.md) |
 | Conditional HUD presets and rendering | [Tooltips](mythic-tooltips/SKILL.md) |
 | Protection, permissions, scripts and external commands | [Integrations](mythic-integrations/SKILL.md) |
-| Audit, diagnosis and delivery | [Validation](mythic-validation/SKILL.md) |
+| Reference checks, cycle timing and release review | [Validation](mythic-validation/SKILL.md) |
 

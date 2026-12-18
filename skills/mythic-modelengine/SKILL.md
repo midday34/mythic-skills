@@ -27,4 +27,8 @@ Skills:
   - skill{s=ExampleRelease} @self
 ```
 
+Keep explicit priority, blend, speed and empty-channel settings when they protect observed behavior. Check retiming against the actual cue and recovery ticks even when the total duration is unchanged. Review shared phases before consolidating similar sequences.
+
 Define the referenced skills and cancellation guards in the receiving pack. Verify the effect against recorded playback. Recheck after retiming and when a default state competes. For encounters use [phase and cleanup checks](references/encounter.md) and an [ability sheet](assets/ability.md).
+
+For variants, map each model ID to its available actions, default states and optional parts. Check installed support for `defaultstate` and `submodel` before use. Distinguish a temporary action from changing the default locomotion clip. Record how to restore defaults, remove temporary parts and prevent duplicates on interruption, phase exit, reload and respawn. Share the event logic only when targets and cue ticks agree. A separate hit callback should recheck eligibility at contact and fire once per intended hit.
